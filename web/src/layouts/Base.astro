@@ -24,7 +24,7 @@ const faq = [
   ["Does Signalboarder store my journeys?", "No. Signalboarder has no user database and stores no journey or station history. Your browser can remember a station locally on your own device."],
   ["Where do the live departures come from?", "Signalboarder's gateway reads National Rail's Darwin live departure data and returns a small, consistent board model to the browser and physical board."],
   ["Is there a physical Signalboarder board?", "Yes. Signalboarder also runs on a purpose-built ESP32-S3 board with an AMOLED display. The physical board and browser use the same departure model."],
-  ["How do I run it full screen?", "Use the Full screen button in the header. It calls the browser's Fullscreen API and holds a wake lock, so the screen will not sleep while the board is up. The button only appears where that API exists, so on a browser without it, install Signalboarder instead: it is a progressive web app, so Add to home screen or Install gives you a standalone window with no browser chrome and the same result."],
+  ["How do I run it full screen?", "Tap Full screen in the header. The screen stays awake while the board is up. If you don't see the button, add Signalboarder to your home screen instead: it opens in its own window with no browser bars."],
 ] as const;
 
 const jsonLd = {

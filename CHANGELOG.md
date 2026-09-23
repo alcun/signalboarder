@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.1] - 2026-09-23
+
+### Changed
+
+- Plainer page copy. The home page no longer repeats its headline, the
+  full-screen answer drops the browser API detail, and the about page describes
+  the gateway without jargon.
+
 ## [1.3.0] - 2026-09-15
 
 ### Added

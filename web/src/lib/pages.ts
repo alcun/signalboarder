@@ -31,8 +31,8 @@ export const PAGES: PageDef[] = [
     h1: "Turn any device into a live UK train departure board",
     navLabel: "Signalboarder home",
     body: [
-      "Signalboarder turns any phone, tablet or computer into a live UK train departure board. Search by station name or three-letter CRS code, then leave it open for live departure times, platforms, delays and calling points.",
-      "The platform view concentrates on the next three trains and a large clock. Tap the clock for the concourse view when you want the longer list. Full screen and a wake lock make the board useful on a phone or tablet left on a desk.",
+      "Works on any phone, tablet or computer. Search by station name or three-letter CRS code, then leave it open for live departure times, platforms, delays and calling points.",
+      "The platform view shows the next three trains and a large clock. Tap the clock for the concourse view when you want the longer list. Full screen and a wake lock make the board useful on a phone or tablet left on a desk.",
       "Departures are fetched in your browser from Signalboarder's small gateway. There is no account and no journey history: Signalboarder does not store the station you view or the trains returned to you.",
     ],
   },
@@ -149,7 +149,7 @@ export const PAGES: PageDef[] = [
     navLabel: "About Signalboarder",
     body: [
       "Signalboarder is one departure board with two surfaces. One is this browser tab. The other is a physical board built around an ESP32-S3 and an AMOLED display, designed to sit on a shelf and show the same live trains in the same compact model.",
-      "Both surfaces ask a small Signalboarder gateway for a station. The gateway requests live departure data from National Rail's Darwin service, translates the provider response into Signalboarder's bounded departure model and briefly caches that station so many open boards do not all spend an upstream request at once. The browser then renders the returned trains locally.",
+      "Both surfaces ask a small Signalboarder gateway for a station. The gateway requests live departure data from National Rail's Darwin service, turns it into a short, fixed-size list of trains and briefly caches each station, so many open boards share one upstream request. The browser then renders the returned trains locally.",
       "Signalboarder has no accounts and stores no journeys, station history or personal data. The browser may remember your chosen station and view on that device using local storage; it is not sent to a Signalboarder database because there is no Signalboarder database.",
       "Live departure data is provided by National Rail Enquiries. The searchable station list is derived from work by Dav Wheat and Trainline EU under the Open Database Licence. Signalboarder itself is made by alcun.dev.",
     ],
