@@ -127,17 +127,18 @@ describe("MCP discovery and regressions", () => {
   });
   test("search handles names, punctuation, CRS and ranking without provider fetches; access logging stays enabled", async () => {
     const c = client();
-    for (const query of ["kgx", "K.G.X.", "Kings Cross", "King’s Cross", "London King's Cross"]) {
+    for (const query of ["kgx", "K.G.X.", "Kings Cross", "King’s Cross", "London King's Cross", "kings x"]) {
       expect((await c.call("find_station", { query })).structuredContent.stations[0].crs).toBe("KGX");
     }
-    for (const [query, crs] of [["St Pancras", "STP"], ["Abergele and Pensarn", "AGL"], ["Abergele & Pensarn", "AGL"], ["York", "YRK"]]) {
+    for (const [query, crs] of [["St Pancras", "STP"], ["Saint Pancras", "STP"], ["Abergele and Pensarn", "AGL"], ["Abergele & Pensarn", "AGL"], ["York", "YRK"]]) {
       expect((await c.call("find_station", { query })).structuredContent.stations[0].crs).toBe(crs);
     }
+    expect((await c.call("find_station", { query: "Charing X" })).structuredContent.stations.map((s: any) => s.crs)).toContain("CHX");
     const stations = (await c.call("find_station", { query: "cross", limit: 20 })).structuredContent.stations;
     expect(stations[0].name.toLowerCase().startsWith("cross")).toBe(true);
     expect(stations.findIndex((s: any) => s.name.toLowerCase().includes(" cross"))).toBeGreaterThan(0);
     expect(c.fetches()).toBe(0);
-    expect(c.logs).toHaveLength(10);
+    expect(c.logs).toHaveLength(13);
     expect(c.logs.every((line: any) => line.event === "request" && line.path === "/mcp" && line.status === 200)).toBe(true);
   });
   test("empty matches are successful and search arguments are validated", async () => {

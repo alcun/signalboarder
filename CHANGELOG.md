@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.3.2] - 2026-10-20
+
+### Fixed
+
+- Station search on the board found nothing for "King's Cross" typed with its
+  apostrophe, or for "Abergele & Pensarn" with an ampersand. The board now
+  folds names the way the MCP search already did.
+- Both searches now read "X" as Cross and "Saint" as St, so "kings x",
+  "Charing X" and "Saint Pancras" find their stations.
+
 ## [1.3.1] - 2026-09-23
 
 ### Changed

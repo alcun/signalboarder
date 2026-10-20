@@ -9,15 +9,24 @@
 
 export type Station = [name: string, crs: string];
 
-/** Fold case, accents and punctuation so "st albans" finds "St. Albans City". */
+/**
+ * Fold case, accents and punctuation so "st albans" finds "St. Albans City".
+ * Apostrophes vanish rather than split a word, so "King's" folds like "Kings";
+ * "X" is read as Cross and "Saint" as St, as people write them. Keep these rules
+ * in step with normalise() in edge/src/stations.ts.
+ */
 export function fold(value: string): string {
   return value
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/['’]/g, "")
     .replace(/[^a-z0-9 ]+/g, " ")
     .replace(/\s+/g, " ")
-    .trim();
+    .trim()
+    .replace(/(\b[a-z]{2,}) x\b/g, "$1 cross")
+    .replace(/\bsaint\b/g, "st");
 }
 
 export function foldAll(stations: Station[]): string[] {

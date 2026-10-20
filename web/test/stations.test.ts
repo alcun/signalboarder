@@ -30,13 +30,19 @@ describe("the shipped dataset", () => {
 describe("fold", () => {
   test("removes case, punctuation and accents", () => {
     expect(fold("St. Albans")).toBe("st albans");
-    expect(fold("Abergele & Pensarn")).toBe("abergele pensarn");
+    expect(fold("Abergele & Pensarn")).toBe("abergele and pensarn");
+    expect(fold("King's Cross")).toBe("kings cross");
     expect(fold("  Ynyswen  ")).toBe("ynyswen");
   });
 });
 
 describe("search", () => {
   test("finds a station by the name someone would actually type", () => {
+    expect(codes("King's Cross")[0]).toBe("KGX");
+    expect(codes("kings x")[0]).toBe("KGX");
+    expect(codes("Charing X").slice(0, 2)).toContain("CHX");
+    expect(codes("saint pancras")[0]).toBe("STP");
+    expect(codes("Abergele & Pensarn")[0]).toBe("AGL");
     expect(names("new brighton")[0]).toBe("New Brighton");
     expect(names("greenwich")[0]).toBe("Greenwich");
   });

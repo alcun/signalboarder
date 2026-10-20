@@ -2,10 +2,13 @@ import data from "./stations.json";
 
 export interface Station { name: string; crs: string }
 
+// "X" is read as Cross and "Saint" as St, as people write them. Keep these rules
+// in step with fold() in web/src/scripts/stations.ts.
 function normalise(value: string): string {
   return value.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "")
     .replace(/&/g, " and ").replace(/['’]/g, "")
-    .replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+    .replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ")
+    .replace(/(\b[a-z]{2,}) x\b/g, "$1 cross").replace(/\bsaint\b/g, "st");
 }
 
 // Loaded once from the checked-in dataset; no web root or provider required.
