@@ -8,6 +8,7 @@
 
 export const SITE_NAME = "Signalboarder";
 export const AUTHOR_URL = "https://alcun.dev";
+export const CONTACT_EMAIL = "al@alcun.dev";
 export const DATA_URL = "https://www.nationalrail.co.uk/";
 
 export interface PageDef {

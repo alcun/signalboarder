@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.3.3] - 2026-12-29
+
+### Added
+
+- A line under the setup steps asking people who use the board to say hello,
+  with an email address.
+
+### Fixed
+
+- The board was blank in browsers older than about Chrome 86, which includes a
+  lot of old tablets. It now runs in Chrome 81 and fills the screen there.
+
 ## [1.3.2] - 2026-10-20
 
 ### Fixed

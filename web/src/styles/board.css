@@ -88,6 +88,13 @@
   color: var(--ground);
 }
 
+/* `svh` needs Chrome 108 or Safari 15.4. A second declaration is no fallback
+ * for a value that contains var(), so the unit is chosen here. */
+:root { --screen: 100vh; }
+@supports (height: 100svh) {
+  :root { --screen: 100svh; }
+}
+
 html,
 body {
   margin: 0;
@@ -117,7 +124,7 @@ html {
 body {
   /* The BOARD owns one screen exactly; the metadata and credits sit under it,
    * reachable by scrolling and never competing with the departures. */
-  min-height: 100svh;
+  min-height: var(--screen);
   display: flex;
   flex-direction: column;
   /*
@@ -143,7 +150,7 @@ body {
 
 .board {
   /* One screen, minus this element's own vertical padding. */
-  height: calc(100svh - max(var(--gap), env(safe-area-inset-top)) - max(var(--gap), env(safe-area-inset-bottom)));
+  height: calc(var(--screen) - max(var(--gap), env(safe-area-inset-top)) - max(var(--gap), env(safe-area-inset-bottom)));
   flex: none;
   /* A grid child with nowrap text overflows its track rather than shrinking,
    * and without this the right-hand columns bleed out past the left edge. */
@@ -768,7 +775,10 @@ body:has(.board--all) {
  * no measurements and cannot reintroduce the centred-board jump. */
 .welcome {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -784,7 +794,10 @@ body:has(.board--all) {
  * a full one measure the same. */
 .empty {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   margin: 0;
   display: flex;
   align-items: center;

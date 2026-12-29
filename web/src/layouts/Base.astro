@@ -1,5 +1,5 @@
 ---
-import { AUTHOR_URL, PAGES, type PageDef } from "../lib/pages";
+import { AUTHOR_URL, CONTACT_EMAIL, PAGES, type PageDef } from "../lib/pages";
 import TrainFooter from "../components/TrainFooter.astro";
 import "../styles/board.css";
 import "../styles/page.css";
@@ -171,6 +171,7 @@ const jsonLd = {
           <li><span>03</span><strong>Leave it running</strong><small>Go full screen, or add Signalboarder to your home screen.</small></li>
         </ol>
       </div>
+      <p>Using this somewhere? I'd love to see it: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
       <h2>Common questions</h2>
       <dl class="faq">{faq.map(([question, answer]) => <><dt>{question}</dt><dd>{answer}</dd></>)}</dl>
       <section id="mcp" class="mcp">

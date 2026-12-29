@@ -14,6 +14,14 @@ export default defineConfig({
   // Allow any host so it works behind a platform-generated hostname and a
   // custom domain alike.
   vite: {
+    // Boards run on old tablets, so ship syntax Chrome 73 and Safari 12 can
+    // parse. A plugin because Astro hardcodes "esnext" over `build.target`.
+    plugins: [{
+      name: "old-browsers",
+      enforce: "post",
+      configEnvironment: (name) =>
+        name === "client" ? { build: { target: "es2019" } } : undefined,
+    }],
     preview: { allowedHosts: true },
   },
 });

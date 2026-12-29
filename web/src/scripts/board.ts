@@ -9,6 +9,7 @@
  *  - keep the last good board on screen when a refresh fails, marked stale
  */
 
+import "./old-browsers";
 import { createDepartureQueries, type BoardResponse, type Service } from "./departure-query";
 import {
   foldAll,
